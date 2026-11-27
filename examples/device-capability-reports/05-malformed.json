@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "9.9.9",
+  "reportId": "",
+  "generatedAtUtc": "yesterday",
+  "device": {
+    "manufacturer": "ExampleCo",
+    "androidVersion": "16",
+    "apiLevel": "thirty-six"
+  },
+  "overallSupportLevel": "full-depth",
+  "capabilities": {
+    "rearCamera":  { "status": "supported" },
+    "depthSensor": { "status": "maybe" }
+  },
+  "magicTreadDepthMm": 1.6
+}

@@ -1,0 +1,11 @@
+{
+  "manifestVersion": "1.0.0",
+  "description": "Expected validator outcome for each shipped example report. Paths are relative to the project root.",
+  "cases": [
+    { "file": "examples/device-capability-reports/01-full-depth.json",  "expectedValid": true,  "expectedErrorContains": [], "expectedWarningContains": [] },
+    { "file": "examples/device-capability-reports/02-camera-only.json", "expectedValid": true,  "expectedErrorContains": [], "expectedWarningContains": [] },
+    { "file": "examples/device-capability-reports/03-limited.json",     "expectedValid": true,  "expectedErrorContains": [], "expectedWarningContains": [] },
+    { "file": "examples/device-capability-reports/04-unknown.json",     "expectedValid": true,  "expectedErrorContains": [], "expectedWarningContains": ["torch", "manualExposure", "rearCamera", "depthSensor"] },
+    { "file": "examples/device-capability-reports/05-malformed.json",   "expectedValid": false, "expectedErrorContains": ["schemaVersion", "reportId", "generatedAtUtc", "apiLevel", "'model' is missing", "depthSensor.status", "magicTreadDepthMm"], "expectedWarningContains": [] }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "example-full-depth-001",
+  "generatedAtUtc": "2026-11-26T09:00:00Z",
+  "device": {
+    "manufacturer": "ExampleCo",
+    "model": "Synthetic FullDepth",
+    "androidVersion": "16",
+    "apiLevel": 36
+  },
+  "overallSupportLevel": "full-depth",
+  "capabilities": {
+    "rearCamera":     { "status": "supported" },
+    "depthSensor":    { "status": "supported", "sensorType": "tof" },
+    "torch":          { "status": "supported" },
+    "manualExposure": { "status": "supported" }
+  },
+  "notes": "Synthetic example. Not a real device and not measured data."
+}

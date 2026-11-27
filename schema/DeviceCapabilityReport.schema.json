@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:tyrescan:treadlab:schema:device-capability-report:1.0.0",
+  "title": "DeviceCapabilityReport",
+  "description": "Describes what a specific Android device reports it can do that may be relevant to TyreScan TreadLab. Schema version 1.0.0. This describes reported capabilities only; it says nothing about measurement accuracy.",
+  "type": "object",
+  "required": ["schemaVersion", "reportId", "generatedAtUtc", "device", "overallSupportLevel", "capabilities"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "description": "Version of this schema the report claims to follow.",
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "reportId": {
+      "description": "Identifier for this report. Letters, digits, dot, underscore, hyphen. 1 to 64 characters.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "generatedAtUtc": {
+      "description": "UTC time the report was produced, ISO 8601 form YYYY-MM-DDThh:mm:ss[.fraction]Z.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$"
+    },
+    "device": { "$ref": "#/definitions/device" },
+    "overallSupportLevel": {
+      "description": "Summary classification. full-depth: camera and depth sensor both reported supported. camera-only: camera supported, depth sensor reported unsupported. limited: some capability is limited or unsupported in a way that does not fit the two above. unknown: not enough information.",
+      "type": "string",
+      "enum": ["full-depth", "camera-only", "limited", "unknown"]
+    },
+    "capabilities": {
+      "description": "Individual capability entries. Any entry may be omitted; an omitted entry is treated as 'unknown' by the validator.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rearCamera":     { "$ref": "#/definitions/capability" },
+        "depthSensor":    { "$ref": "#/definitions/depthCapability" },
+        "torch":          { "$ref": "#/definitions/capability" },
+        "manualExposure": { "$ref": "#/definitions/capability" }
+      }
+    },
+    "notes": {
+      "description": "Optional free text.",
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "definitions": {
+    "device": {
+      "type": "object",
+      "required": ["manufacturer", "model", "androidVersion", "apiLevel"],
+      "additionalProperties": false,
+      "properties": {
+        "manufacturer":   { "type": "string", "minLength": 1, "maxLength": 100 },
+        "model":          { "type": "string", "minLength": 1, "maxLength": 100 },
+        "androidVersion": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "apiLevel":       { "type": "integer", "minimum": 1, "maximum": 100 }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "description": "supported / unsupported / limited / unknown.",
+          "type": "string",
+          "enum": ["supported", "unsupported", "limited", "unknown"]
+        },
+        "detail": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "depthCapability": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["supported", "unsupported", "limited", "unknown"]
+        },
+        "sensorType": {
+          "description": "Kind of depth source, if known.",
+          "type": "string",
+          "enum": ["tof", "structured-light", "stereo", "lidar", "other", "unknown"]
+        },
+        "detail": { "type": "string", "maxLength": 200 }
+      }
+    }
+  }
+}

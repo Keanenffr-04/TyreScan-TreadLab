@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "example-unknown-004",
+  "generatedAtUtc": "2026-11-26T09:15:00Z",
+  "device": {
+    "manufacturer": "ExampleCo",
+    "model": "Synthetic Unknown",
+    "androidVersion": "16",
+    "apiLevel": 36
+  },
+  "overallSupportLevel": "unknown",
+  "capabilities": {
+    "rearCamera":  { "status": "unknown" },
+    "depthSensor": { "status": "unknown", "sensorType": "unknown" }
+  },
+  "notes": "Synthetic example. torch and manualExposure are deliberately omitted to show missing-value handling."
+}

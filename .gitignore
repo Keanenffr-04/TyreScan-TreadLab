@@ -1,0 +1,6 @@
+# Build / delivery artefacts
+dist/
+*.zip
+# Windows / editor noise
+Thumbs.db
+Desktop.ini
